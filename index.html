@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Focus Timer</title>
+</head>
+<body>
+
+<h1>Фокус режим</h1>
+
+<button onclick="startSession(25)">Старт 25 минут</button>
+
+<audio id="music" src="music.mp3" loop></audio>
+
+<script>
+const audio = document.getElementById("music");
+
+function startSession(minutes) {
+  audio.play().catch(e => console.log(e));
+
+  setTimeout(() => {
+    audio.pause();
+    alert("Время вышло");
+  }, minutes * 60 * 1000);
+}
+</script>
+
+</body>
+</html>
